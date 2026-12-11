@@ -1,0 +1,18 @@
+services:
+  activemq:
+    image: apache/activemq-classic:6.1.4
+    container_name: activemq
+    ports:
+      - "5672:5672"    # AMQP 1.0
+      - "61616:61616"  # OpenWire (nativo)
+      - "8161:8161"    # Console web (admin/admin)
+    environment:
+      ACTIVEMQ_CONNECTION_USER: admin
+      ACTIVEMQ_CONNECTION_PASSWORD: admin
+      ACTIVEMQ_WEB_USER: admin
+      ACTIVEMQ_WEB_PASSWORD: admin
+    volumes:
+      - activemq-data:/opt/apache-activemq/data   # KahaDB: guarda as mensagens persistentes
+
+volumes:
+  activemq-data:
